@@ -117,5 +117,5 @@ button.col-b{width:44px;padding:0;background:var(--c);border:3px solid var(--sup
 #acceso .caja{background:var(--bg);color:var(--ink);padding:28px max(16px,4vw);display:grid;align-content:center;justify-items:center}#acceso form,#acceso .st{width:min(100%,460px)}.vence{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--wab);border-radius:8px;padding:8px 8px 8px 14px;margin-bottom:14px;font-size:14px}
 @media(max-width:899px){#acceso .caja{align-content:start}}
 .bt{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--ln);border-radius:8px;background:var(--sup);color:var(--ink);font-weight:600;text-decoration:none}
-#acceso .caja [hidden]{display:none}
+#acceso .caja [hidden]{display:none}.sug{background:var(--wab);color:var(--wat);border-radius:8px;padding:9px 12px;font-size:14.5px;overflow-wrap:anywhere}.sug button{min-height:36px;padding:4px 11px;margin-left:4px;color:var(--ink)}
 @media(max-width:419px){#top h1{font-size:21px}#top .sim svg{width:30px}#nuevo{padding-inline:12px}}@media(max-width:380px){#nuevo{font-size:0;gap:0;width:44px;padding:0}}
