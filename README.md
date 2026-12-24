@@ -53,7 +53,9 @@ El dueño puede descargar los datos del taller en *Precios y ajustes*, y descarg
 
 ## Demos y cuentas
 
-No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#demo`), la solicitud llega a la central como lead y `servidor/index.js` (`/api/demo`) avisa por correo a la dirección del secreto `DEMO_CORREO` del Worker `vulcapp`. Esa dirección debe estar verificada en Cloudflare Email Routing, que también reenvía `contacto@vulcapp.cl`. Si el correo falla, la solicitud igual queda en la central. Un lead se convierte en oportunidad, y desde ahí se crea la cuenta de prueba, la cotización y el link de pago (`supabase/functions/link-pago`). El enlace de activación sirve una vez y vence en 7 días. Lo procesa `supabase/functions/activar`.
+No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#demo`), la solicitud llega a la central como lead y `servidor/index.js` (`/api/demo`) avisa por correo a la dirección del secreto `DEMO_CORREO` del Worker `vulcapp`. Esa dirección debe estar verificada en Cloudflare Email Routing, que también reenvía `contacto@vulcapp.cl`. Si el correo falla, la solicitud igual queda en la central. Un lead se convierte en oportunidad, y desde ahí se crea la cuenta de prueba, la cotización y el link de pago (`supabase/functions/link-pago`). Al crear la cuenta de prueba, el CRM genera un PDF (`central/bienvenida.js`) con el correo y una clave de prueba que sirve una vez y vence en 7 días; al entrar con ella, la app pide crear una clave propia. La base solo guarda su huella. Lo procesa `supabase/functions/activar`.
+
+Cuando el cliente paga por adelantado, *Activar plan* en su ficha (o moverlo a *Ganada*) deja la cuenta activa por los meses elegidos.
 
 ## Marca
 
