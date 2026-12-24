@@ -49,3 +49,7 @@ No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#dem
 ## Marca
 
 Logos en `app/marca/`, ícono en `app/icono.svg`. Colores: azul noche `#17212b`, naranja `#ff591f`, blanco. Letra: Inter. Las vistas clara, mixta y oscura están en `app/tema.js` y al inicio de `app/app.css`.
+
+## Áreas del CRM
+
+`admins.rol`: `admin` (todo), `ventas` (comercial) y `soporte` (producto, sin precios ni pagos). Las cuentas se crean en Equipo y ajustes.
