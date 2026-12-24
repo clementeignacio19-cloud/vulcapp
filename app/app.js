@@ -255,11 +255,14 @@ const A={
 document.addEventListener('click',e=>{if(Date.now()-AR.ultimo<250)return;const b=e.target.closest('[data-a]');if(b){if(b.closest('#dr')&&['irdia','ir','abrir','dup'].includes(b.dataset.a))$('dr').close();A[b.dataset.a](b.dataset)}else if(e.target===$('dr'))$('dr').close()});
 $('patb').onsubmit=e=>{e.preventDefault();const p=P($('pat').value);if(p.length<5){$('pate').textContent='Escribe la patente completa, por ejemplo ABCD12.';return}$('pate').textContent='';S.pat=p;$('pat').value='';$('pat').blur();drawA()};
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='bus')drawC();else if(t.id==='busq')drawL();else if(t.id==='busp')drawP(1);else if(t.id==='pat'){$('pate').textContent='';if(!S.pat)drawA()}else if(/^c-/.test(t.id)&&t.tagName!=='SELECT'&&t.type!=='checkbox'){D[t.id.slice(2)]=t.value;if(/O$|desc/.test(t.id))drawC();else{wa();ls.set('taller-cot',D)}}});
+// Al salir de un campo tocando un botón, se redibuja después del toque para no perderlo
+let toque=false;for(const[n,v]of[['pointerdown',true],['pointerup',false],['pointercancel',false]])addEventListener(n,()=>toque=v,true);
+const trasToque=f=>{if(!toque)return setTimeout(f);const g=()=>{removeEventListener('pointerup',g);removeEventListener('pointercancel',g);setTimeout(f)};addEventListener('pointerup',g);addEventListener('pointercancel',g)};
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(t.id==='fecha'){if(t.value)setF(t.value)}
  else if(t.id==='son'){sonido=t.checked;ls.set('taller-sonido',sonido);bip()}
  else if(t.id==='k-yo'){yo=t.value.trim();ls.set('taller-yo',yo)}
- else if(t.id==='c-patente'){D.patente=t.value=P(t.value);if(cargaAuto(D.patente)){recal();sync();toast('Datos del vehículo cargados',null,D.patente)}}
+ else if(t.id==='c-patente'){D.patente=t.value=P(t.value);if(cargaAuto(D.patente)){recal();const x=D;trasToque(()=>{if(D!==x)return;const a=document.activeElement?.id;sync();if(a)$(a)?.focus();toast('Datos del vehículo cargados',null,D.patente)})}}
  else if(/^c-/.test(t.id)&&t.tagName==='SELECT'){const k=t.id.slice(2);D[k]=t.value;if(k==='marca')D.modelo='';if(k!=='iva')recal();drawVeh();drawC()}
  else if(d.mv){const k=d.k,v=t.value,c=COL.cotizaciones[k];if(!c)return;t.value=d.mv==='cot'?est(c):JOB(c).est;if($('dr').open)$('dr').close();mover(d.mv,k,v)}
  else if(d.sg)upd('cotizaciones',d.sg,{seg:t.value});
