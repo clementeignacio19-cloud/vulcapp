@@ -10,8 +10,8 @@ const COL={empresas:{},mejoras:{},precios:{}};let v='resumen',undo=null,tm,q=Pro
 const C=window.VULCAPP_CONFIG||{};
 const aviso=t=>{$('aviso').hidden=!t;$('aviso').textContent=t||''};
 const dbP=(async()=>{try{if(!C.url)return window.claude?.use?await claude.use('db'):null;
- const sb=await vulcappSb(),{data:{session}}=await sb.auth.getSession();if(!session){aviso('Inicia sesión primero en la app con tu cuenta de administrador y vuelve a abrir esta página.');return 0}
- const{data:c}=await sb.rpc('mi_cuenta');if(!c?.admin){aviso('Tu cuenta no tiene acceso a la central.');return 0}
+ const sb=await vulcappSb(),{data:{session}}=await sb.auth.getSession();if(!session){modal('Entrar a la central',inp('l-c','Correo','','type="email" autocomplete="username"')+inp('l-p','Contraseña','','type="password" autocomplete="current-password"'),()=>{sb.auth.signInWithPassword({email:$('l-c').value.trim(),password:$('l-p').value}).then(r=>{if(r.error)$('d-e').textContent='El correo o la contraseña no coinciden.';else location.reload()});return ' '},'Entrar');aviso('Inicia sesión con tu cuenta de administrador.');return 0}
+ const{data:c}=await sb.rpc('mi_cuenta');if(!c?.admin){await sb.auth.signOut();aviso('Tu cuenta no tiene acceso a la central.');return 0}
  return vulcappDatos(sb,async(rpc,col)=>({docs:await rpc('central_leer',{p_col:col})||[],ahora:Date.now()}),(rpc,col,id,d)=>rpc('central_escribir',{p_col:col,p_id:id,p_data:d}))}catch{return null}})();
 function put(c,id,d){d===null?delete COL[c][id]:COL[c][id]=d;draw();q=q.then(async()=>{const b=await dbP;if(!b)return;const r=b.doc(c+'/'+id);await(d===null?r.delete():r.set(d))}).catch(()=>aviso('No se pudo guardar el último cambio. Revisa tu conexión.'))}
 function toast(t,u,s){undo=u||null;$('tt').innerHTML=`<b>${E(t)}</b>${s?`<span>${E(s)}</span>`:''}`;$('tu').hidden=!u;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,4500)}
