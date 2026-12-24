@@ -12,3 +12,5 @@ dialog:has(#l-c)::backdrop{background:var(--ne)}dialog .logo{color:var(--ink);pa
 .cr{flex:none!important;display:grid;justify-items:end;gap:4px}a.li{color:inherit;text-decoration:none}
 #side .area{font-size:13px;font-weight:600;color:var(--chm);padding:16px 12px 4px}#side .salir{margin-top:auto;color:var(--chm);justify-content:flex-start;padding-inline:12px}#side .salir+.temas{margin-top:0}.rec{border-top:1px solid var(--ln);padding-top:16px;display:grid;gap:8px;justify-items:start}input[type=radio]{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--am)}
 #side .salir:hover{background:var(--chs)}
+.fb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:10px 0;color:inherit;text-decoration:none;font-weight:500}.fb .mut{font-weight:400}.fb i{grid-column:1/3;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.fb u{display:block;height:100%;background:var(--am);border-radius:9px}a.fb:hover span:first-child{text-decoration:underline}#r-s{justify-self:start}#r-s button{padding-inline:20px}
+#r-d h2+.li{border-top:0}
