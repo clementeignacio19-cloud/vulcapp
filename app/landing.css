@@ -45,6 +45,6 @@ html[data-l]{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:84px}
 
 #land .pf{margin-top:32px;border-bottom:1px solid var(--li)}#land details{border-top:1px solid var(--li)}#land summary{padding:18px 0;font-size:18px;font-weight:600;cursor:pointer}#land details p{padding:0 0 20px;color:var(--gris);max-width:68ch}
 #land .fin{border-bottom:1px solid #2b3a48}#land .fin .an{padding-block:clamp(52px,7vw,80px);display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}#land .fin h2{max-width:18ch}
-#land footer .an{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding-block:30px;color:var(--cl);font-size:15px}#land footer img{width:116px}#land footer a{color:#fff;font-weight:600;margin-left:auto;padding:10px 0}
+#land footer .an{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding-block:30px;color:var(--cl);font-size:15px}#land footer img{width:116px}#land footer a{color:#fff;font-weight:600;padding:10px 0}#land footer .co{margin-left:auto}@media(max-width:640px){#land footer .co{margin-left:0}}
 @media(prefers-reduced-motion:reduce){html[data-l]{scroll-behavior:auto}}
 #acceso a.marca{color:inherit;width:max-content}

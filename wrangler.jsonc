@@ -2,5 +2,11 @@
   "name": "vulcapp",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
-  "assets": { "directory": "./app" }
+  "main": "./servidor/index.js",
+  "assets": { "directory": "./app", "run_worker_first": ["/api/*"] },
+  "send_email": [{ "name": "CORREO", "allowed_sender_addresses": ["avisos@vulcapp.cl"] }],
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "7301", "simple": { "limit": 5, "period": 60 } }],
+  "observability": { "enabled": true },
+  // Datos públicos, los mismos de app/config.js
+  "vars": { "SUPABASE_URL": "https://cyijiviqhmzfjapzytrw.supabase.co", "SUPABASE_CLAVE_PUBLICA": "sb_publishable__mcMnIhe4RmfhpC2dvahpw_SzwPdsY8" }
 }
