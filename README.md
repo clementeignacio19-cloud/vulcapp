@@ -1,0 +1,35 @@
+# Vulcapp
+
+Sistema por suscripción para talleres mecánicos y vulcanizaciones.
+
+Si `config.js` está vacío, la app abre como muestra: sin cuentas y con los datos solo en el navegador. Con `config.js` completo, funciona con cuentas, talleres separados y suscripción.
+
+## Puesta en marcha
+
+1. **Supabase.** Crea un proyecto en supabase.com. En *SQL Editor*, pega y ejecuta `supabase/migrations/001_vulcapp.sql` una sola vez.
+2. **Correo.** En *Authentication*, deja activada la confirmación de correo. En *URL Configuration*, pon la dirección de tu app como *Site URL* y agrégala en *Redirect URLs*. Antes de vender, conecta un SMTP propio.
+3. **Conexión.** En `config.js` pega la *Project URL* y la clave pública (*anon* o *publishable*). Nunca pongas la clave *service_role* ni *secret* en estos archivos.
+4. **Tu acceso a la central.** Crea tu cuenta en la app y ejecuta en *SQL Editor*, con tu correo:
+   `insert into admins select id from auth.users where email='tu@correo.cl';`
+   Luego abre `central.html` y define los precios.
+5. **Mercado Pago.** Crea una aplicación en Mercado Pago Developers. Parte con las credenciales de prueba.
+6. **Funciones.** Con la CLI de Supabase:
+   ```
+   supabase link --project-ref TU_PROYECTO
+   supabase secrets set MP_ACCESS_TOKEN=... MP_WEBHOOK_SECRET=... APP_URL=https://tu-app/
+   supabase functions deploy suscripcion
+   supabase functions deploy mp-webhook --no-verify-jwt
+   ```
+7. **Webhook.** En Mercado Pago, agrega `https://TU_PROYECTO.supabase.co/functions/v1/mp-webhook` y marca *Planes y suscripciones*. La clave secreta que te entrega es `MP_WEBHOOK_SECRET`.
+8. **Prueba.** Haz una suscripción completa con un comprador de prueba antes de usar credenciales reales.
+
+## Roles
+
+| | Dueño | Encargado de cotizar | Trabajador |
+| --- | --- | --- | --- |
+| Ventas de vulcanización | Sí | Sí | Sí |
+| Rango interno y cotizaciones | Sí | Sí | No |
+| Trabajos aprobados | Sí | Sí | Sin precios, no entrega |
+| Precios, equipo y suscripción | Sí | No | No |
+
+Los permisos se aplican en la base de datos, no solo en la pantalla.

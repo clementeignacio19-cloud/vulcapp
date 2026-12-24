@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es-CL"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vulcapp Central</title>
+<meta name="claude:search" content="CRM interno para manejar un producto de software por suscripción: resumen con ingresos mensuales y pruebas por vencer, pipeline de empresas clientes, tablero de errores y mejoras, y lista de infraestructura para salir a producción. Menú lateral negro, fondo claro y tarjetas arrastrables. También: roadmap, backlog, panel de administración SaaS.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="app.css"><link rel="icon" href="icono.svg" type="image/svg+xml">
+<style>body[data-v]{--ac:#111;--act:#ffd400}.p-Alta{background:#fce5e4;color:#a51a19}.p-Media{background:#fff3c4;color:#735200}.e-Activa,.e-Publicada{background:#def3e6;color:var(--ve)}.e-En.prueba{background:var(--azs);color:var(--az)}.e-Vencida{background:#fce5e4;color:#a51a19}.prog{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.prog u{display:block;height:100%;background:var(--ve)}.paso{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--ln)}.paso input{margin-top:3px}.paso button{flex:1;all:unset;cursor:pointer;flex:1}.paso.ya b{text-decoration:line-through;color:var(--mut)}.paso button:focus-visible{outline:2px solid #111}</style></head>
+<body data-v="resumen" data-central="1">
+<div id="app"><aside id="side" aria-label="Menú principal"></aside><div id="main">
+<header id="top"><h1 id="tit">Resumen</h1><button class="pri" id="nuevo" data-a="nuevo"></button></header><div id="aviso" role="status" hidden></div>
+<main id="v-resumen" class="st" hidden><div class="kpis" id="r-k"></div><div class="two"><section class="card"><h2>Requiere atención</h2><div id="r-a"></div></section><section class="card st"><div><h2>Precio mensual por servicio</h2><p class="mut">Cada taller paga la base más los servicios que elige.</p></div><div id="r-p" class="g"></div><p id="r-t" class="mut"></p></section></div></main>
+<main id="v-empresas" class="st" hidden><input id="be" type="search" placeholder="Buscar empresa, contacto o ciudad" aria-label="Buscar empresa"><div class="board" id="b-emp"></div></main>
+<main id="v-mejoras" class="st" hidden><div class="g"><input id="bm" type="search" placeholder="Buscar error o mejora" aria-label="Buscar mejora"><select id="fm" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option><option>Error</option><option>Mejora</option><option>Idea</option></select><select id="fp" aria-label="Filtrar por prioridad"><option value="">Toda prioridad</option><option>Alta</option><option>Media</option><option>Baja</option></select></div><div class="board" id="b-mej"></div></main>
+<main id="v-infra" class="st" hidden><section class="card st"><div class="row sp"><h2>Camino a producción</h2><b id="i-n"></b></div><div class="prog"><u id="i-b"></u></div><div id="i-l"></div></section></main>
+</div></div><nav id="tabs" aria-label="Menú"></nav>
+<dialog id="dlg" aria-labelledby="dt"><form id="df"></form></dialog><div id="toast" role="status" hidden><div id="tt"></div><button data-a="undo" id="tu">Deshacer</button></div>
+<script src="config.js"></script><script src="local.js"></script><script src="arrastre.js"></script><script src="nube.js"></script><script src="central.js"></script></body></html>
