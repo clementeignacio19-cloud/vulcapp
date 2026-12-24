@@ -42,6 +42,10 @@ Si `config.js` está vacío, la app abre como muestra: sin cuentas y con los dat
 
 Los permisos se aplican en la base de datos, no solo en la pantalla.
 
+## Página de inicio
+
+La landing está al comienzo de `app/index.html`, con sus estilos en `app/landing.css`. `app/landing.js` la muestra solo a quien no tiene la sesión iniciada; `/#entrar` abre el ingreso. El precio del plan está escrito en esa página: si cambia, corrige también el total con IVA. Las capturas de `app/landing/` usan los datos inventados de la versión de muestra.
+
 ## Demos y cuentas
 
 No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#demo`), la solicitud llega a la central como lead. Un lead se convierte en oportunidad, y desde ahí se crea la cuenta de prueba, la cotización y el link de pago (`supabase/functions/link-pago`). El enlace de activación sirve una vez y vence en 7 días. Lo procesa `supabase/functions/activar`.

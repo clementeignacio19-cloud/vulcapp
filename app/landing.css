@@ -1,0 +1,50 @@
+/* Página de inicio pública. Todo va dentro de #land para no tocar la app. */
+html:not([data-l]) #land{display:none}html[data-l] body>:not(#land){display:none!important}
+html[data-l]{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:84px}
+#land{--no:#17212b;--na:#ff591f;--gris:#566473;--li:#dde3e9;--cl:#b4c0cc;background:#fff;color:var(--no);font-size:17px;line-height:1.55}
+#land .an{width:min(100% - 40px,1160px);margin-inline:auto}
+#land h1,#land h2,#land h3{text-wrap:balance}#land p{text-wrap:pretty}
+#land h1{font-size:clamp(36px,5.4vw,62px);line-height:1.04;letter-spacing:-.04em}
+#land h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.032em}
+#land h3{font-size:24px;line-height:1.2;letter-spacing:-.022em}
+#land img{display:block;max-width:100%;height:auto}
+#land .lb1{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:1.5px solid #5b6c7c;border-radius:9px;color:#fff;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:background .12s,border-color .12s}
+#land .lb1:hover{border-color:#fff}#land .lb1.na{background:var(--na);border-color:var(--na);color:var(--no)}#land .lb1.na:hover{background:#ff7442;border-color:#ff7442}
+#land :focus-visible{outline:3px solid var(--na);outline-offset:3px}#land .na:focus-visible{outline-color:#fff}
+
+#land .lh{position:sticky;top:0;z-index:5;background:var(--no);border-bottom:1px solid #2b3a48}
+#land .lh .an{display:flex;align-items:center;gap:28px;height:68px}#land .lh img{width:138px}#land .lh .lb1{min-height:44px;padding:8px 18px;margin-left:auto}
+#land nav{display:none;gap:4px;margin-left:auto}#land nav a{color:var(--cl);text-decoration:none;font-size:15.5px;font-weight:500;padding:10px 12px;border-radius:8px}#land nav a:hover{color:#fff}
+@media(min-width:860px){#land nav{display:flex}#land .lh .lb1{margin-left:0}}
+
+#land .lhero{background:var(--no);color:#fff;padding-top:clamp(44px,7vw,84px);overflow:hidden}
+#land .lhero .tx{display:grid;gap:22px;max-width:760px}#land .lhero .tx p{font-size:clamp(18px,1.7vw,20px);color:var(--cl);max-width:58ch}#land .bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+#land .pan{position:relative;margin-top:clamp(40px,6vw,68px);height:clamp(270px,48vw,560px)}
+#land .pc{position:absolute;top:0;left:0;width:86%;border-radius:12px 12px 0 0;outline:1px solid #3c4c5b}
+#land .ce{position:absolute;right:0;top:14%;width:clamp(128px,23%,262px);border-radius:20px;border:5px solid #0b1117;outline:1px solid #475766;box-shadow:0 22px 50px #0007}
+
+#land section{scroll-margin-top:68px}#land section.an,#land .gr>.an,#land #planes>.an{padding-block:clamp(64px,9vw,112px)}
+#land .cab{display:grid;gap:14px;max-width:680px}#land .cab p{color:var(--gris);font-size:18px}
+#land table{width:100%;border-collapse:collapse;margin-top:44px;text-align:left}#land th{font-size:15px;padding:0 0 12px;color:var(--gris);font-weight:600}#land th+th{color:var(--no)}
+#land td{width:50%;padding:20px 32px 20px 0;border-top:1px solid var(--li);vertical-align:top;color:var(--gris)}#land td+td,#land th+th{padding-left:24px}#land td+td{color:var(--no);font-weight:600;border-left:3px solid var(--na);padding-right:0}
+@media(max-width:640px){#land thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#land table,#land tbody,#land tr,#land td{display:block;width:auto}#land tr{border-top:1px solid var(--li);padding:20px 0}#land td{border:0;padding:0}#land td+td{margin-top:12px;padding-left:14px}}
+
+#land .gr{background:#f3f5f7}#land .her{display:grid;gap:28px;margin-top:clamp(52px,7vw,84px);align-items:center}
+#land .her p{margin-top:10px;color:var(--gris)}#land ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px}#land li{display:flex;gap:11px;align-items:flex-start}
+#land li svg{width:20px;height:20px;margin-top:3px;flex:none;fill:none;stroke:#d9430d;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#land .her img{width:100%;border-radius:12px;border:1px solid #cfd7df;background:#fff}
+@media(min-width:900px){#land .her{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:64px}#land .her:nth-of-type(even) img{order:-1}#land .her:nth-of-type(even){grid-template-columns:minmax(0,8fr) minmax(0,5fr)}}
+
+#land dl{margin:44px 0 0;display:grid;gap:28px}#land dt{font-weight:700;font-size:20px;letter-spacing:-.02em}#land dd{margin:8px 0 0;color:var(--gris)}#land dl div{border-top:3px solid var(--no);padding-top:16px}
+@media(min-width:760px){#land dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
+
+#land .os{background:var(--no);color:#fff}#land .os .cab p{color:var(--cl)}
+#land #planes>.an{display:grid;gap:44px;align-items:center}@media(min-width:900px){#land #planes>.an{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:72px}}
+#land .plan{background:#fff;color:var(--no);border-radius:16px;padding:clamp(24px,4vw,38px)}#land .pr{margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}#land .pr b{font-size:clamp(44px,8vw,58px);line-height:1;letter-spacing:-.045em}#land .pr span{font-size:20px;font-weight:600}
+#land .tt{color:var(--gris);margin-top:10px;font-size:16px}#land .plan ul{border-top:1px solid var(--li);padding-top:22px;margin-top:22px}#land .plan .lb1{width:100%;margin-top:28px}#land .plan .na:focus-visible{outline-color:var(--no)}
+
+#land .pf{margin-top:32px;border-bottom:1px solid var(--li)}#land details{border-top:1px solid var(--li)}#land summary{padding:18px 0;font-size:18px;font-weight:600;cursor:pointer}#land details p{padding:0 0 20px;color:var(--gris);max-width:68ch}
+#land .fin{border-bottom:1px solid #2b3a48}#land .fin .an{padding-block:clamp(52px,7vw,80px);display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}#land .fin h2{max-width:18ch}
+#land footer .an{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding-block:30px;color:var(--cl);font-size:15px}#land footer img{width:116px}#land footer a{color:#fff;font-weight:600;margin-left:auto;padding:10px 0}
+@media(prefers-reduced-motion:reduce){html[data-l]{scroll-behavior:auto}}
+#acceso a.marca{color:inherit;width:max-content}
