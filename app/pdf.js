@@ -2,7 +2,7 @@
 window.crearPdf=(J,x)=>{
 const o=new J({unit:'mm',format:'a4',compress:true}),L=18,R=192,W=R-L,F=window.FUENTE,H=o.internal.pageSize.getHeight();
 let f='helvetica';if(F){for(const[k,s]of[['r','normal'],['b','bold']]){o.addFileToVFS('hk-'+k+'.ttf',F[k]);o.addFont('hk-'+k+'.ttf','hk',s)}f='hk'}
-const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),C=rgb(x.taller.color||'#1b3fae'),claro=C.map(v=>Math.round(v+(255-v)*.92)),INK=[24,24,27],MUT=[98,98,106],LN=[222,222,226];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),C=rgb(x.taller.color||'#17212b'),claro=C.map(v=>Math.round(v+(255-v)*.92)),INK=[24,24,27],MUT=[98,98,106],LN=[222,222,226];
 const $$=n=>(n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('es-CL');
 const t=(s,X,Y,{b=0,z=10,c=INK,a='left',w}={})=>{o.setFont(f,b?'bold':'normal').setFontSize(z).setTextColor(...c);const v=w?o.splitTextToSize(String(s),w):[String(s)];v.forEach((l,i)=>o.text(l,X,Y+i*z*.47,{align:a}));return v.length*z*.47};
 const ancho=(s,z,b)=>{o.setFont(f,b?'bold':'normal').setFontSize(z);return o.getTextWidth(String(s))};

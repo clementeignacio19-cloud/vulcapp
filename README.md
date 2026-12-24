@@ -1,4 +1,4 @@
-# Vulcapp
+# VulcApp
 
 Sistema por suscripción para talleres mecánicos y vulcanizaciones.
 
@@ -45,3 +45,7 @@ Los permisos se aplican en la base de datos, no solo en la pantalla.
 ## Demos y cuentas
 
 No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#demo`), la solicitud llega a la central en Empresas y desde ahí se crea la prueba. El enlace de activación sirve una vez y vence en 7 días. Lo procesa `supabase/functions/activar`.
+
+## Marca
+
+Logos en `app/marca/`, ícono en `app/icono.svg`. Colores: azul noche `#17212b`, naranja `#ff591f`, blanco. Letra: Inter. Las vistas clara, mixta y oscura están en `app/tema.js` y al inicio de `app/app.css`.
