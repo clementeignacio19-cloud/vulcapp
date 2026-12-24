@@ -41,3 +41,7 @@ Si `config.js` está vacío, la app abre como muestra: sin cuentas y con los dat
 | Precios, equipo y suscripción | Sí | No | No |
 
 Los permisos se aplican en la base de datos, no solo en la pantalla.
+
+## Demos y cuentas
+
+No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#demo`), la solicitud llega a la central en Empresas y desde ahí se crea la prueba. El enlace de activación sirve una vez y vence en 7 días. Lo procesa `supabase/functions/activar`.
