@@ -44,7 +44,7 @@ Los permisos se aplican en la base de datos, no solo en la pantalla.
 
 ## Demos y cuentas
 
-No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#demo`), la solicitud llega a la central en Empresas y desde ahí se crea la prueba. El enlace de activación sirve una vez y vence en 7 días. Lo procesa `supabase/functions/activar`.
+No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#demo`), la solicitud llega a la central como lead. Un lead se convierte en oportunidad, y desde ahí se crea la cuenta de prueba, la cotización y el link de pago (`supabase/functions/link-pago`). El enlace de activación sirve una vez y vence en 7 días. Lo procesa `supabase/functions/activar`.
 
 ## Marca
 
