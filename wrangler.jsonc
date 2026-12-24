@@ -1,0 +1,6 @@
+{
+  "name": "vulcapp",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": { "directory": "./app" }
+}
