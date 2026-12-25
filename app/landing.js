@@ -1,4 +1,5 @@
 /* Página de inicio pública. Se ve solo sin sesión; #entrar y #demo abren el acceso. Va en el <head> para no parpadear. */
+if(location.hostname==='www.vulcapp.cl')location.replace('https://vulcapp.cl'+location.pathname+location.search+location.hash);
 {const R=document.documentElement,C=window.VULCAPP_CONFIG||{};
 const sesion=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))}catch{return false}},
  instalada=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,
