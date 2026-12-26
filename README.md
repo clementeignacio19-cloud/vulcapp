@@ -51,6 +51,8 @@ La landing está al comienzo de `app/index.html`, con sus estilos en `app/landin
 
 El dueño puede descargar los datos del taller en *Precios y ajustes*, y descargar o eliminar los de un cliente en la ficha de su patente. Al eliminar, se borran la ficha y el historial; las ventas y cotizaciones conservan los montos sin datos personales.
 
+La política está en `app/privacidad.html` (`/privacidad`). Si cambian los datos que se piden, los proveedores o la razón social, actualízala junto con su versión y fecha.
+
 ## Demos y cuentas
 
 No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#demo`), la solicitud llega a la central como lead y `servidor/index.js` (`/api/demo`) avisa por correo a la dirección del secreto `DEMO_CORREO` del Worker `vulcapp`. Esa dirección debe estar verificada en Cloudflare Email Routing, que también reenvía `contacto@vulcapp.cl`. Si el correo falla, la solicitud igual queda en la central. Un lead se convierte en oportunidad, y desde ahí se crea la cuenta de prueba, la cotización y el link de pago (`supabase/functions/link-pago`). Al crear la cuenta de prueba, el CRM genera un PDF (`central/bienvenida.js`) con el correo y una clave de prueba que sirve una vez y vence en 7 días; al entrar con ella, la app pide crear una clave propia. La base solo guarda su huella. Lo procesa `supabase/functions/activar`.
