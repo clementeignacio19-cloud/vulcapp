@@ -1,4 +1,5 @@
 // Servidor de la app. Solo atiende /api/demo: guarda la solicitud en la base y avisa por correo.
+// Antes de guardar comprueba el captcha (Turnstile). Secretos del Worker: TURNSTILE_SECRETO y DEMO_CLAVE, la clave con que la base acepta solicitudes.
 // El correo que recibe los avisos es el secreto DEMO_CORREO (debe estar verificado en Cloudflare Email Routing).
 const R = (o, s = 200) => Response.json(o, { status: s, headers: { "cache-control": "no-store" } });
 const linea = (v, n) => String(v ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, n);
@@ -11,6 +12,13 @@ export function correoDemo(p) {
   return { asunto: `Nueva demo: ${linea(p.taller, 80)}`, texto: f.filter((x) => x[1]).map((x) => x.join(": ")).join("\n") + `\n\nEscribirle por WhatsApp: https://wa.me/${wa}\nVer en el CRM: https://crm.vulcapp.cl/#leads\n\nSi respondes este correo, le llega a ${linea(p.persona, 60)}.` };
 }
 
+async function persona(token, ip, env) {
+  const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ secret: env.TURNSTILE_SECRETO, response: token, remoteip: ip || undefined }) });
+  const d = await r.json();
+  if (!d.success) console.warn("captcha", (d["error-codes"] || []).join(","));
+  return d.success === true && d.action === "demo";
+}
+
 async function demo(req, env, ctx) {
   if (req.method !== "POST") return R({ error: "Método no válido" }, 405);
   if (req.headers.get("origin") !== new URL(req.url).origin) return R({ error: "Origen no válido" }, 403);
@@ -20,7 +28,10 @@ async function demo(req, env, ctx) {
   if (t.length > 8000) return R({ error: "El mensaje es muy largo." }, 400);
   let p; try { p = JSON.parse(t); } catch { p = null; }
   if (!p || typeof p !== "object" || Array.isArray(p)) return R({ error: "Revisa los datos." }, 400);
-  const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/solicitar_demo", { method: "POST", headers: { apikey: env.SUPABASE_CLAVE_PUBLICA, "content-type": "application/json" }, body: JSON.stringify({ p }) });
+  const { captcha, ...datos } = p;
+  if (typeof captcha !== "string" || !captcha || captcha.length > 2048) return R({ error: "Recarga la página e inténtalo otra vez." }, 400);
+  if (!(await persona(captcha, req.headers.get("cf-connecting-ip"), env))) return R({ error: "No pudimos comprobar que eres una persona. Inténtalo otra vez." }, 403);
+  const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/solicitar_demo_servidor", { method: "POST", headers: { apikey: env.SUPABASE_CLAVE_PUBLICA, "content-type": "application/json" }, body: JSON.stringify({ p: datos, p_clave: env.DEMO_CLAVE }) });
   if (!r.ok) { const e = await r.json().catch(() => ({})); return e.code === "P0001" ? R({ error: e.message }, 400) : R({ error: "No pudimos guardar la solicitud." }, 502); }
   // Si el correo falla, la solicitud igual quedó en el CRM
   if (!p.web && env.DEMO_CORREO) {
