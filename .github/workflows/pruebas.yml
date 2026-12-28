@@ -1,0 +1,20 @@
+name: Pruebas
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env: { PGHOST: localhost, PGPORT: "5432", PGUSER: postgres }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright psycopg2-binary && playwright install --with-deps chromium
+      - run: for f in app/*.js central/*.js servidor/*.js; do node --check "$f"; done
+      - run: pruebas/base.sh
+      - run: python3 pruebas/pantallas.py
