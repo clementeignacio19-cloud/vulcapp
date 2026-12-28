@@ -116,4 +116,9 @@ select t.soy(1,:'suc');select t.ok((mi_cuenta()#>>'{empresa,al_dia}')::boolean,'
 -- dos pasos
 reset role;insert into auth.mfa_factors(user_id,status) values('00000000-0000-0000-0000-000000000020','verified');set role authenticated;select t.soy(20);
 select t.falla('select central_leer(''empresas'')','Sin acceso');select set_config('t.aal','aal2',false);select t.ok(jsonb_array_length(central_leer('empresas'))>0,'con dos pasos la central pide el código');
+select activar_cortesia('00000000-0000-0000-0000-00000000000b',12,'Primer taller') is not null;
+select t.ok((select x#>>'{data,cortesia}'='true' and x#>>'{data,est}'='Activa' and x#>>'{data,cobrado}'='0' from jsonb_array_elements(central_leer('empresas')) x where x#>>'{data,n}'='B'),'la cortesía queda activa y no suma ventas');
+select activar_plan('00000000-0000-0000-0000-00000000000b',12,237988,false) is not null;
+select t.ok((select x#>>'{data,cortesia}'='false' from jsonb_array_elements(central_leer('empresas')) x where x#>>'{data,n}'='B'),'al pagar deja de ser cortesía');
+select t.soy(1);select t.falla('select activar_cortesia(''00000000-0000-0000-0000-00000000000a'',12)','administrador');
 reset role;set role anon;select t.falla('select leer_docs(''autos'')','permission denied');select t.falla('select venta('''','''','''')','permission denied');

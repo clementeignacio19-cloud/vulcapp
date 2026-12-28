@@ -94,6 +94,10 @@ No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#dem
 
 Cuando el cliente paga, *Activar plan* en su ficha (o moverlo a *Ganada*) deja la cuenta activa por los meses elegidos.
 
+## Cuentas de cortesía
+
+Un administrador la activa desde la ficha del cliente en el CRM (`activar_cortesia`). El taller queda activo sin cobro y no suma en ventas ni en la tasa de cierre. Al activar un plan pagado deja de ser cortesía.
+
 ## Marca
 
 Logos en `app/marca/`, ícono en `app/icono.svg`. Colores: azul noche `#17212b`, naranja `#ff591f`, blanco. Letra: Inter. Las vistas clara, mixta y oscura están en `app/tema.js` y al inicio de `app/app.css`.
