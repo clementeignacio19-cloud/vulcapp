@@ -55,6 +55,10 @@ Los nombres que aparecen como botones se anotan en *Precios y ajustes*, *Persona
 
 Solo los ve el dueño. Los ingresos suman las ventas de vulcanización y el historial; una venta con patente está en los dos y se cuenta una vez. Una cotización cuenta como hecha, aceptada o perdida en la fecha en que pasó cada cosa.
 
+## Guía y Academia
+
+La primera vez que alguien entra en un equipo, la app ofrece un recorrido corto. El signo de pregunta abre la ayuda de la pantalla y *Academia* reúne un video por módulo. Los textos y recorridos están en `app/guia.js` y los videos en `app/academia/`. Si cambia una pantalla, corrige sus pasos y vuelve a grabar su video. Se grabaron con los datos inventados de la muestra. La voz es sintética (Kokoro, licencia Apache 2.0).
+
 ## Página de inicio
 
 La landing está al comienzo de `app/index.html`, con sus estilos en `app/landing.css`. `app/landing.js` la muestra solo a quien no tiene la sesión iniciada; `/#entrar` abre el ingreso. El precio del plan está escrito en esa página: si cambia, corrige también el total con IVA. Las capturas de `app/landing/` usan los datos inventados de la versión de muestra.

@@ -50,12 +50,13 @@
 <div id="app">
 <aside id="side" aria-label="Menú principal"></aside>
 <div id="main">
-<header id="top"><h1 id="tit">Panel</h1><button id="bell" class="ico" data-a="avisos" aria-label="Avisos"></button><button class="pri" data-a="ir" data-h="cotizador" id="nuevo"></button></header>
+<header id="top"><h1 id="tit">Panel</h1><button id="ayu" class="ico" data-a="ayuda" aria-label="Cómo se usa esta pantalla"></button><button id="bell" class="ico" data-a="avisos" aria-label="Avisos"></button><button class="pri" data-a="ir" data-h="cotizador" id="nuevo"></button></header>
 <div id="vista" class="vence" hidden></div><div id="aviso" role="status" hidden></div>
 
 <main id="v-panel" class="st" hidden><div class="acc" id="p-q"></div><div class="kpis" id="p-k"></div><div class="two"><div class="st"><section class="card st" id="p-vs"><div class="row sp"><h2>Ventas de vulcanización, últimos 14 días</h2><span class="mut" id="p-t"></span></div><div class="bars" id="p-b"></div></section><section class="card"><h2>Requiere atención</h2><div id="p-r"></div></section></div><section class="card"><h2>Actividad reciente</h2><div id="p-a"></div></section></div></main>
 
 <main id="v-fila" class="st" hidden><button class="pri xl" data-a="fRec">Llegó un auto</button><div class="row mut" id="fi-soy" hidden></div><div id="fi-b"></div></main>
+<main id="v-academia" class="st" hidden><section class="card st"><div class="row sp"><div><h2>Aprende a usar VulcApp</h2><p class="mut" id="ac-n"></p></div><button data-a="tourG">Repetir el recorrido</button></div><div class="pro" aria-hidden="true"><i id="ac-b"></i></div></section><div id="ac-l"></div></main>
 <main id="v-informes" class="st" hidden><div class="row sp"><div class="seg des" id="in-r" role="group" aria-label="Fechas del informe"></div><button data-a="inCsv">Descargar planilla</button></div><div class="g" id="in-f" hidden><label>Desde<input type="date" id="in-1"></label><label>Hasta<input type="date" id="in-2"></label></div><p class="mut" id="in-t"></p><div class="kpis" id="in-k"></div><div class="st" id="in-c"></div></main>
 
 <main id="v-vulcanizacion" class="st" hidden>
@@ -95,5 +96,6 @@
 <nav id="tabs" aria-label="Menú"></nav>
 <dialog id="dlg" aria-labelledby="dt"><form id="df"></form></dialog>
 <dialog id="dr" aria-label="Detalle"><div class="in" id="di"></div></dialog>
+<div id="tour" hidden><div id="to-h"></div><div id="to-c" role="dialog" aria-modal="true" aria-labelledby="to-t"></div></div>
 <div id="toast" role="status" hidden><div id="tt"></div><button data-a="undo" id="tu">Deshacer</button></div>
-<script src="local.js"></script><script src="datos.js"></script><script src="arrastre.js"></script><script src="nube.js"></script></body></html>
+<script src="local.js"></script><script src="datos.js"></script><script src="guia.js"></script><script src="arrastre.js"></script><script src="nube.js"></script></body></html>

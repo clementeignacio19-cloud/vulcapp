@@ -140,3 +140,11 @@ details.mas{border-top:1px solid var(--ln)}details.mas>summary{font-weight:600;f
 .tw{overflow-x:auto}.tw table{border-collapse:collapse;width:100%;font-size:14px}.tw th,.tw td{padding:8px 10px;border-top:1px solid var(--ln);text-align:right;white-space:nowrap}.tw th:first-child{text-align:left;padding-left:0}.tw thead th{color:var(--mut);font-weight:600;border-top:0}.tw tbody th{font-weight:500}
 #tip{position:fixed;z-index:70;pointer-events:none;background:#17212b;color:#fff;outline:1px solid #3c4c5b;border-radius:8px;padding:8px 11px;font-size:14px;max-width:min(280px,90vw)}#tip b,#tip span{display:block}
 #dlg form>.row>.pri{flex:1 1 150px;min-height:52px;font-size:16.5px}#dlg form:has(.otra:not([open]))>.row>.pri{display:none}
+
+/* Guía y Academia */
+#tour{position:fixed;inset:0;z-index:80}#to-h{position:absolute;border-radius:12px;box-shadow:0 0 0 3px var(--am),0 0 0 200vmax #0f161db8;pointer-events:none;transition:all .18s}#to-c{position:absolute;background:var(--sup);color:var(--ink);border-radius:14px;padding:18px;display:grid;gap:8px;box-shadow:0 14px 40px #0006}#to-c h2{font-size:19px}#to-c>.row{margin-top:6px}
+.pro{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.pro i{display:block;height:100%;background:var(--am);border-radius:9px}
+#ac-l{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.lec{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;text-align:left;padding:10px;border-radius:12px;font-weight:400;justify-content:stretch}.lec .po{position:relative;display:block;aspect-ratio:9/13;border-radius:8px;overflow:hidden;background:#17212b}.lec img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.lec .po i{position:absolute;right:5px;bottom:5px;background:#17212be6;color:#fff;font-style:normal;font-size:13px;font-weight:600;border-radius:5px;padding:1px 6px}.lec .tx{display:grid;gap:4px;align-content:center}.lec b{font-size:17px}.lec .es{font-weight:600;font-size:14px;margin-top:4px}.lec .es.si{color:var(--okt)}
+#le-v{width:100%;height:auto;max-height:68vh;border-radius:12px;background:#17212b;display:block}.pas{margin:0;padding-left:22px;display:grid;gap:9px}
+@media(max-width:419px){#top{gap:6px}#top .ico{width:40px}}
+@media(max-width:430px){#nuevo{font-size:0;gap:0;width:44px;padding:0}}
