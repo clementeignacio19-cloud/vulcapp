@@ -1,4 +1,3 @@
-import { createClient } from "npm:@supabase/supabase-js@2";
-import { crearManejador } from "./logica.js";
-const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } });
-Deno.serve(crearManejador({ sb, token: Deno.env.get("MP_ACCESS_TOKEN") || "", app: Deno.env.get("APP_URL") || "https://vulcapp.clementeignacio19.workers.dev/", fetch }));
+// El cobro mensual por Mercado Pago se retiró: VulcApp vende solo el plan anual, que se activa desde el CRM.
+const H = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization,apikey,content-type,x-client-info", "Content-Type": "application/json" };
+Deno.serve((r) => r.method === "OPTIONS" ? new Response("ok", { headers: H }) : new Response(JSON.stringify({ error: "El link mensual ya no existe. Activa el plan anual desde el CRM." }), { status: 410, headers: H }));

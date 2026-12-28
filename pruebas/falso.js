@@ -1,0 +1,4 @@
+/* Reemplaza a la librería de Supabase en las pruebas: manda cada llamada al Postgres de prueba */
+window.supabase={createClient(){const U=()=>localStorage.getItem('prueba-uid'),ses=()=>U()?{user:{id:U(),user_metadata:{}}}:null;
+const rpc=(f,a)=>{let h='';const p={setHeader(k,v){h=v;return p},then(ok,no){return (window.CORTADO?Promise.resolve({data:null,error:{message:'TypeError: Failed to fetch'},status:0}):window.__rpc(f,JSON.stringify(a||{}),U()||'',h).then(JSON.parse)).then(ok,no)}};return p};
+return{rpc,auth:{getSession:async()=>({data:{session:ses()}}),onAuthStateChange(){},signOut:async()=>localStorage.removeItem('prueba-uid'),signInWithPassword:async()=>({error:null}),mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:'aal1',nextLevel:'aal1'}}),listFactors:async()=>({data:{all:[],totp:[]}})}},functions:{invoke:async()=>({data:{correo:'x@x.cl'},error:null})},channel(){const c={on:()=>c,subscribe:()=>c};return c}}}};

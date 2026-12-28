@@ -15,35 +15,54 @@ Si `config.js` está vacío, la app abre como muestra: sin cuentas y con los dat
 
 ## Puesta en marcha
 
-1. **Supabase.** Crea un proyecto en supabase.com. En *SQL Editor*, pega y ejecuta `supabase/migrations/001_vulcapp.sql` una sola vez.
+1. **Supabase.** Crea un proyecto en supabase.com. En *SQL Editor*, ejecuta en orden los archivos de `supabase/migrations/`, una sola vez cada uno.
 2. **Correo.** En *Authentication*, deja activada la confirmación de correo. En *URL Configuration*, pon la dirección de tu app como *Site URL* y agrégala en *Redirect URLs*. Antes de vender, conecta un SMTP propio.
 3. **Conexión.** En `app/config.js` pega la *Project URL* y la clave pública (*anon* o *publishable*). Luego ejecuta `./copiar.sh`. Nunca pongas la clave *service_role* ni *secret* en estos archivos.
 4. **Tu acceso a la central.** Crea tu cuenta en la app y ejecuta en *SQL Editor*, con tu correo:
    `insert into admins select id from auth.users where email='tu@correo.cl';`
    Luego entra a la central y define los precios.
-5. **Mercado Pago.** Crea una aplicación en Mercado Pago Developers. Parte con las credenciales de prueba.
-6. **Funciones.** Con la CLI de Supabase:
-   ```
-   supabase link --project-ref TU_PROYECTO
-   supabase secrets set MP_ACCESS_TOKEN=... MP_WEBHOOK_SECRET=... APP_URL=https://tu-app/
-   supabase functions deploy suscripcion
-   supabase functions deploy mp-webhook --no-verify-jwt
-   ```
-7. **Webhook.** En Mercado Pago, agrega `https://TU_PROYECTO.supabase.co/functions/v1/mp-webhook` y marca *Planes y suscripciones*. La clave secreta que te entrega es `MP_WEBHOOK_SECRET`.
-8. **Prueba.** Haz una suscripción completa con un comprador de prueba antes de usar credenciales reales.
+5. **Funciones.** Con la CLI de Supabase: `supabase functions deploy activar --no-verify-jwt`.
+6. **Pruebas.** Antes de publicar: `pruebas/base.sh` (permisos y reglas) y `python3 pruebas/pantallas.py` (app y CRM). Necesitan Postgres, Playwright y psycopg2.
 
 ## Roles
 
 | | Dueño | Encargado de cotizar | Trabajador |
 | --- | --- | --- | --- |
-| Ventas de vulcanización | Sí | Sí | Sí |
+| Ventas de vulcanización | Sí | Sí | Solo las suyas, de hoy y ayer |
+| Anular ventas | Sí | Sí | Solo las suyas, de hoy y ayer |
+| Anular trabajos cobrados | Sí | Sí | No |
+| Nombre, teléfono y notas de clientes | Sí | Sí | No |
 | Rango interno y cotizaciones | Sí | Sí | No |
 | Trabajos aprobados | Sí | Sí | Sin precios, no entrega |
 | Fila del taller | Sí | Sí | Recibe, toma y marca listo; sin precios, no cobra |
-| Informes | Sí | No | No |
-| Precios, equipo y suscripción | Sí | No | No |
+| Informes y registro de cambios | Sí | No | No |
+| Precios, equipo y plan | Sí | No | No |
 
 Los permisos se aplican en la base de datos, no solo en la pantalla.
+
+## Ventas y cobros
+
+Una venta no se edita ni se borra. Se registra con la función `venta` y, si hay un error, se anula con un motivo y se registra otra que apunta a la anulada (`ree`). Los trabajos mecánicos y cambios de aceite cobrados siguen la misma regla con `anular_trabajo`: se corrigen las observaciones, no el monto, la fecha, la patente ni el medio de pago. Lo anulado queda a la vista, no suma y aparece en el *Registro de cambios* (tabla `cambios`), que también guarda cambios de precios, fichas, cotizaciones y equipo.
+
+## Trabajo sin conexión
+
+La app anota primero en el equipo y envía en orden (`envia` en `app/app.js`). Si falla la red, reintenta sola; si la base rechaza el cambio, lo quita y dice por qué. La fila del taller necesita conexión.
+
+## Sucursales
+
+Una sucursal es una fila de `empresas` con `matriz`. Usa la suscripción de la matriz y tiene datos y equipo aparte. Se crea desde la ficha del cliente en el CRM. El local elegido viaja en el encabezado `x-taller` y la base comprueba que sea de esa persona.
+
+## Carga del historial
+
+Al abrir se leen los últimos 4 meses, las cotizaciones abiertas y los recordatorios entre 180 días atrás y 60 adelante. Lo anterior se pide por patente, por fecha (Informes) o con *Buscar también en las antiguas*.
+
+## Contraseñas
+
+No se envían correos. El dueño crea el enlace para su equipo en *Precios y ajustes*, y un administrador lo crea para un dueño desde la ficha del CRM. Sirve una vez y vence en 1 día. El CRM tiene verificación en dos pasos en *Equipo y ajustes*.
+
+## Avisos de falla
+
+Las fallas de la app llegan solas a *Errores y mejoras* (`avisar_falla`). El Worker revisa cada hora que la base responda y avisa por correo si no.
 
 ## Fila del taller
 
@@ -65,15 +84,15 @@ La landing está al comienzo de `app/index.html`, con sus estilos en `app/landin
 
 ## Datos personales
 
-El dueño puede descargar los datos del taller en *Precios y ajustes*, y descargar o eliminar los de un cliente en la ficha de su patente. Al eliminar, se borran la ficha y el historial; las ventas y cotizaciones conservan los montos sin datos personales.
+El dueño puede descargar los datos del taller en *Precios y ajustes*, y descargar o eliminar los de un cliente en la ficha de su patente. Al eliminar, se borra la ficha y los trabajos, ventas y cotizaciones conservan solo fechas y montos.
 
 La política está en `app/privacidad.html` (`/privacidad`). Si cambian los datos que se piden, los proveedores o la razón social, actualízala junto con su versión y fecha.
 
 ## Demos y cuentas
 
-No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#demo`), la solicitud llega a la central como lead y `servidor/index.js` (`/api/demo`) avisa por correo a la dirección del secreto `DEMO_CORREO` del Worker `vulcapp`. Esa dirección debe estar verificada en Cloudflare Email Routing, que también reenvía `contacto@vulcapp.cl`. Antes de guardar, el servidor comprueba el captcha gratuito de Cloudflare (Turnstile): la clave pública está en `app/config.js` y la secreta es el secreto `TURNSTILE_SECRETO` del Worker. La base solo acepta solicitudes del servidor, que se identifica con el secreto `DEMO_CLAVE`; la migración 008 guarda su huella. Si el correo falla, la solicitud igual queda en la central. Un lead se convierte en oportunidad, y desde ahí se crea la cuenta de prueba, la cotización y el link de pago (`supabase/functions/link-pago`). Al crear la cuenta de prueba, el CRM genera un PDF (`central/bienvenida.js`) con el correo y una clave de prueba que sirve una vez y vence en 7 días; al entrar con ella, la app pide crear una clave propia. La base solo guarda su huella. Lo procesa `supabase/functions/activar`.
+No hay registro abierto. La gente llena "Solicitar demo" (enlace directo: `/#demo`), la solicitud llega a la central como lead y `servidor/index.js` (`/api/demo`) avisa por correo a la dirección del secreto `DEMO_CORREO` del Worker `vulcapp`. Esa dirección debe estar verificada en Cloudflare Email Routing, que también reenvía `contacto@vulcapp.cl`. Antes de guardar, el servidor comprueba el captcha gratuito de Cloudflare (Turnstile): la clave pública está en `app/config.js` y la secreta es el secreto `TURNSTILE_SECRETO` del Worker. La base solo acepta solicitudes del servidor, que se identifica con el secreto `DEMO_CLAVE`; la migración 008 guarda su huella. Si el correo falla, la solicitud igual queda en la central. Un lead se convierte en oportunidad, y desde ahí se crean la cuenta de prueba y la cotización del plan anual. Al crear la cuenta de prueba, el CRM genera un PDF (`central/bienvenida.js`) con el correo y una clave de prueba que sirve una vez y vence en 7 días; al entrar con ella, la app pide crear una clave propia. La base solo guarda su huella. Lo procesa `supabase/functions/activar`.
 
-Cuando el cliente paga por adelantado, *Activar plan* en su ficha (o moverlo a *Ganada*) deja la cuenta activa por los meses elegidos.
+Cuando el cliente paga, *Activar plan* en su ficha (o moverlo a *Ganada*) deja la cuenta activa por los meses elegidos.
 
 ## Marca
 

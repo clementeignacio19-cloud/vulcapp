@@ -5,7 +5,13 @@ export const huella=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-
 export const crearManejador=({sb})=>async rq=>{
   if(rq.method==='OPTIONS')return new Response(null,{headers:H});if(rq.method!=='POST')return R({error:'Método no válido'},405);
   try{
-    const b=await rq.json().catch(()=>({})),t=String(b?.token||''),malo=()=>R({error:'Este enlace ya se usó o venció. Pídenos uno nuevo.'},410);
+    const b=await rq.json().catch(()=>({})),t=String(b?.token||'');
+    // Nueva contraseña: el enlace lo crea el dueño del taller o un administrador de VulcApp
+    if(b?.tipo==='clave'){const no=()=>R({error:'Este enlace ya se usó o venció. Pide uno nuevo.'},410);if(!/^[0-9a-f]{64}$/.test(t))return no();const h=await huella(t),v=await sb.rpc('ver_clave',{p_hash:h});if(v.error)throw v.error;if(!v.data)return no();
+      if(b.clave==null)return R({correo:v.data.correo});const c=String(b.clave);if(c.length<8||c.length>72)return R({error:'Usa una contraseña de 8 a 72 caracteres.'},400);
+      const m=await sb.auth.admin.updateUserById(v.data.user,{password:c});if(m.error){if(/weak|password/i.test((m.error.code||'')+m.error.message))return R({error:'Usa una contraseña más segura.'},400);throw m.error}
+      const u=await sb.rpc('usar_clave',{p_hash:h});if(u.error)throw u.error;return R({ok:true,correo:v.data.correo})}
+    const malo=()=>R({error:'Este enlace ya se usó o venció. Pídenos uno nuevo.'},410);
     // Con enlace (token) o con el correo y la clave de prueba del PDF
     let h;const co=String(b?.correo||'').trim().toLowerCase(),cl=String(b?.codigo||'').toLowerCase().replace(/[^0-9a-z]/g,'');
     if(/^[0-9a-f]{64}$/.test(t))h=await huella(t);

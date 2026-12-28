@@ -41,9 +41,32 @@ async function demo(req, env, ctx) {
   return R({ ok: true });
 }
 
+// Cada hora comprueba que la base responda. Si falla dos veces seguidas, avisa por correo.
+async function vigila(env) {
+  const prueba = async () => {
+    try {
+      const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/contacto", { method: "POST", headers: { apikey: env.SUPABASE_CLAVE_PUBLICA, "content-type": "application/json" }, body: "{}", signal: AbortSignal.timeout(15000) });
+      await r.text();
+      return r.ok ? "" : "La base respondió con el código " + r.status;
+    } catch (e) { return "La base no respondió: " + e.message; }
+  };
+  if (!(await prueba())) return;
+  await new Promise((r) => setTimeout(r, 20000));
+  const f = await prueba();
+  if (!f) return;
+  console.error("vigila", f);
+  if (env.DEMO_CORREO) await env.CORREO.send({ from: { name: "VulcApp", email: "avisos@vulcapp.cl" }, to: env.DEMO_CORREO, subject: "VulcApp: la base de datos no responde", text: f + ".\n\nLos talleres pueden seguir anotando ventas: quedan en su equipo y se envían cuando vuelva.\n\nRevisa https://status.supabase.com y https://supabase.com/dashboard. Este aviso se repite cada hora mientras siga la falla." });
+}
+
+async function noEsta(req, env) {
+  const r = await env.ASSETS.fetch(new Request(new URL("/404", req.url)));
+  return new Response(req.method === "HEAD" ? null : r.body, { status: 404, headers: r.headers });
+}
+
 export default {
+  scheduled(evento, env, ctx) { ctx.waitUntil(vigila(env)); },
   async fetch(req, env, ctx) {
-    if (new URL(req.url).pathname !== "/api/demo") return new Response("No encontrado", { status: 404 });
+    if (new URL(req.url).pathname !== "/api/demo") return noEsta(req, env);
     try { return await demo(req, env, ctx); } catch (e) { console.error("demo", e.message); return R({ error: "No pudimos guardar la solicitud." }, 502); }
   },
 };
