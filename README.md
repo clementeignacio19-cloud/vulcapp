@@ -39,9 +39,21 @@ Si `config.js` está vacío, la app abre como muestra: sin cuentas y con los dat
 | Ventas de vulcanización | Sí | Sí | Sí |
 | Rango interno y cotizaciones | Sí | Sí | No |
 | Trabajos aprobados | Sí | Sí | Sin precios, no entrega |
+| Fila del taller | Sí | Sí | Recibe, toma y marca listo; sin precios, no cobra |
+| Informes | Sí | No | No |
 | Precios, equipo y suscripción | Sí | No | No |
 
 Los permisos se aplican en la base de datos, no solo en la pantalla.
+
+## Fila del taller
+
+*Taller ahora* muestra los autos que están adentro: esperando, en trabajo y por cobrar. Cada paso pasa por la función `fila_mover` (migración 009), que bloquea el auto para que dos personas no se pisen y no guarda precios. Al cobrar, el trabajo queda en el historial y el auto sale de la fila. **La migración 009 se aplica antes de publicar la app.** En la muestra sin cuentas, `filaMover` en `app/app.js` sigue las mismas reglas.
+
+Los nombres que aparecen como botones se anotan en *Precios y ajustes*, *Personas del taller*.
+
+## Informes
+
+Solo los ve el dueño. Los ingresos suman las ventas de vulcanización y el historial; una venta con patente está en los dos y se cuenta una vez. Una cotización cuenta como hecha, aceptada o perdida en la fecha en que pasó cada cosa.
 
 ## Página de inicio
 
